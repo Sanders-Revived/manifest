@@ -36,6 +36,12 @@ Local manifests and compatibility patches for building RisingOS Revived 9
    The patches add support for the separate recovery kernel configuration and
    device tree used by the `sanders` legacy boot image.
 
+   The same patch loop also integrates the native NFC tag presence delay:
+   `packages/modules/Nfc/0001-nfcnci-make-tag-presence-delay-configurable.patch`
+   and
+   `packages/apps/Settings/0002-settings-add-nfc-tag-presence-delay-control.patch`.
+   It defaults to 1000 ms and exposes the delay under NFC and payments settings.
+
 ## Build
 
    ```bash
