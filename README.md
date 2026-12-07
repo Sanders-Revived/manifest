@@ -42,6 +42,10 @@ Local manifests and compatibility patches for building RisingOS Revived 9
    `packages/apps/Settings/0002-settings-add-nfc-tag-presence-delay-control.patch`.
    It defaults to 1000 ms and exposes the delay under NFC and payments settings.
 
+   For non-A/B OTA generation, the `build/make` patch makes releasetools use
+   the resolved `ro.product.device` value instead of the obsolete
+   `ro.build.product` property.
+
 ## Build
 
    ```bash

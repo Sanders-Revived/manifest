@@ -1,0 +1,25 @@
+From 682d3fdea0decec0ed8ab02908fa758dcce78b2c Mon Sep 17 00:00:00 2001
+From: L1ghtzin <lightzin021@gmail.com>
+Date: Sun, 6 Dec 2026 21:05:41 -0300
+Subject: [PATCH] releasetools: Use resolved product device for non-A/B OTA
+
+---
+ tools/releasetools/non_ab_ota.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tools/releasetools/non_ab_ota.py b/tools/releasetools/non_ab_ota.py
+index 12f64c2..ece57cc 100644
+--- a/tools/releasetools/non_ab_ota.py
++++ b/tools/releasetools/non_ab_ota.py
+@@ -232,7 +232,7 @@ else if get_stage("%(bcb_dev)s") == "3/3" then
+   androidver = target_info.GetBuildProp("ro.build.version.release")
+   buildday = target_info.GetBuildProp("ro.build.date")
+   securep = target_info.GetBuildProp("ro.build.version.security_patch")
+-  device = target_info.GetBuildProp("ro.build.product")
++  device = target_info.device
+   manufacturer = target_info.GetBuildProp("ro.product.manufacturer")
+   script.Print("===============================================");
+   script.Print(" Android version  : %s"%(androidver));
+-- 
+2.56.1
+
