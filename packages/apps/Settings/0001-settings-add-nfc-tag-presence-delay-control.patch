@@ -1,4 +1,4 @@
-From 51c23dcb36cc80d92e61b2f7be9f3f7fa42df841 Mon Sep 17 00:00:00 2001
+From 2787a1bbaef0f0596c1ee7ef4b85ad540f63b019 Mon Sep 17 00:00:00 2001
 From: L1ghtzin <lightzin021@gmail.com>
 Date: Sun, 6 Dec 2026 19:58:59 -0300
 Subject: [PATCH] Settings: Add NFC tag presence delay control
@@ -240,7 +240,7 @@ index 58d7f15..15e3f6c 100644
      <string name="android_beam_on_summary" msgid="6067720758437490896">"Klaar om app-content te verzenden via NFC"</string>
      <string name="android_beam_off_summary" msgid="5693961375631325042">"Uit"</string>
 diff --git a/res/values-pl/strings.xml b/res/values-pl/strings.xml
-index 6462cf8..b3b9b7f 100644
+index b3a1072..d945fc2 100644
 --- a/res/values-pl/strings.xml
 +++ b/res/values-pl/strings.xml
 @@ -1005,6 +1005,16 @@
@@ -387,7 +387,7 @@ index 2f9b8a6..8a631bb 100644
      <string name="android_beam_on_summary" msgid="6067720758437490896">"已准备好通过 NFC 传输应用内容"</string>
      <string name="android_beam_off_summary" msgid="5693961375631325042">"已关闭"</string>
 diff --git a/res/values/arrays.xml b/res/values/arrays.xml
-index 1984ac6..85973ee 100644
+index 9d7ae31..d506acc 100644
 --- a/res/values/arrays.xml
 +++ b/res/values/arrays.xml
 @@ -18,6 +18,24 @@
@@ -416,18 +416,18 @@ index 1984ac6..85973ee 100644
      <string-array name="screen_timeout_entries">
          <item>15 seconds</item>
 diff --git a/res/values/strings.xml b/res/values/strings.xml
-index 7372649..7e0cd69 100644
+index daf00ec..1769634 100644
 --- a/res/values/strings.xml
 +++ b/res/values/strings.xml
-@@ -2344,6 +2344,18 @@
+@@ -2343,6 +2343,18 @@
      <!-- Used in the settings screen to secure NFC [CHAR LIMIT=NONE] -->
      <string name="nfc_secure_settings_title">Require device unlock</string>
  
 +    <!-- NFC tag reader presence check delay. -->
 +    <string name="nfc_presence_check_delay_title">Tag presence check delay</string>
-+    <string name="nfc_presence_check_delay_summary">Wait %1$d ms before checking whether the tag is still present</string>
++    <string name="nfc_presence_check_delay_summary">Wait <xliff:g id="delay" example="1000">%1$d</xliff:g> ms before checking whether the tag is still present</string>
 +    <string name="nfc_presence_check_delay_purpose">Delay used before NFC checks whether a tag is still present</string>
-+    <string name="nfc_presence_check_delay_preconditions" translatable="false">The device must support NFC.</string>
++    <string name="nfc_presence_check_delay_preconditions">The device must support NFC.</string>
 +    <string name="nfc_presence_check_delay_125">125 ms</string>
 +    <string name="nfc_presence_check_delay_250">250 ms</string>
 +    <string name="nfc_presence_check_delay_500">500 ms</string>

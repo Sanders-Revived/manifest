@@ -1,11 +1,12 @@
 <manifest>
     <!-- Trees -->
-    <project name="Sanders-Revived/device_motorola_sanders" path="device/motorola/sanders" revision="17.0-4.9" remote="github" />
+    <project name="Sanders-Revived/device_motorola_sanders" path="device/motorola/sanders" revision="yaap-17" remote="github" />
     <project name="Sanders-Revived/kernel_motorola_msm8953" path="kernel/motorola/msm8953" revision="4.9.337-ebpf" remote="github" />
     <project name="Sanders-Revived/vendor_motorola_sanders" path="vendor/motorola/sanders" revision="17.0-4.9" remote="github" />
 
     <!-- Additional Hardware -->
-    <project name="Sanders-Revived/android_hardware_motorola" path="hardware/motorola" revision="lineage-24.0" remote="github" />
-    <project path="system/tools/dtbtool" name="LineageOS/android_system_tools_dtbtool" revision="lineage-18.1" />
+    <project name="Sanders-Revived/android_hardware_motorola" path="hardware/motorola" revision="yaap-17" remote="github" />
+    <project name="platform/external/tinyxml" path="external/tinyxml" revision="refs/tags/android-11.0.0_r46" remote="aosp" />
+    <project path="system/tools/dtbtool" name="LineageOS/android_system_tools_dtbtool" revision="lineage-18.1" remote="github" />
 </manifest>
 

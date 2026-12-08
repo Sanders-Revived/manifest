@@ -1,10 +1,9 @@
-From 219d528fc4807994e8f596bf3a0abdface6a9c88 Mon Sep 17 00:00:00 2001
+From 1bade6c5775c3a506e0e8092b5a6812a1b433242 Mon Sep 17 00:00:00 2001
 From: L1ghtzin <lightzin021@gmail.com>
 Date: Sun, 20 Sep 2026 00:35:57 +0000
 Subject: [PATCH] mkbootimg: Add support for --dt parameter for legacy boot
  images
 
-Change-Id: Ib2959676bce5bf1f325b4ede2af8e5fcdef21750
 ---
  mkbootimg.py | 10 ++++++++--
  1 file changed, 8 insertions(+), 2 deletions(-)
@@ -59,5 +58,5 @@ index ec29581..0427227 100755
      if args.header_version > 0 and args.header_version < 3:
          write_padded_file(args.output, args.recovery_dtbo, pagesize)
 -- 
-2.43.0
+2.56.1
 

@@ -1,0 +1,25 @@
+From a166385874c3cc8653f7c5415a50c509c09d9e9c Mon Sep 17 00:00:00 2001
+From: L1ghtzin <lightzin021@gmail.com>
+Date: Tue, 8 Dec 2026 14:48:32 -0300
+Subject: [PATCH] build: Package separate recovery kernel in target-files
+
+---
+ core/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/core/Makefile b/core/Makefile
+index db88892..5fd7ec1 100644
+--- a/core/Makefile
++++ b/core/Makefile
+@@ -6805,7 +6805,7 @@ ifneq (,$(filter true,$(BOARD_USES_RECOVERY_AS_BOOT)))
+ 	# The python script that wraps it all up wants it to be named kernel, so do that
+ 	cp $(INSTALLED_RECOVERY_KERNEL) $(zip_root)/$(PRIVATE_RECOVERY_OUT)/kernel 
+ else ifneq (true,$(BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE))
+-	cp $(firstword $(INSTALLED_KERNEL_TARGET)) $(zip_root)/$(PRIVATE_RECOVERY_OUT)/kernel
++	cp $(INSTALLED_RECOVERY_KERNEL) $(zip_root)/$(PRIVATE_RECOVERY_OUT)/kernel
+ endif
+ endif
+ ifneq (truetrue,$(strip $(BUILDING_VENDOR_BOOT_IMAGE))$(strip $(BOARD_USES_RECOVERY_AS_BOOT)))
+-- 
+2.56.1
+

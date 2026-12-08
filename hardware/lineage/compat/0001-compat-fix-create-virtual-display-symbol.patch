@@ -1,0 +1,51 @@
+From 99bd8a8925b34aa123ec5092e8a232eac4035e17 Mon Sep 17 00:00:00 2001
+From: L1ghtzin <lightzin021@gmail.com>
+Date: Tue, 8 Dec 2026 20:17:03 -0300
+Subject: [PATCH] compat: Fix create virtual display symbol
+
+---
+ libgui/SurfaceComposerClient.cpp | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/libgui/SurfaceComposerClient.cpp b/libgui/SurfaceComposerClient.cpp
+index 6930ed6..31733c0 100644
+--- a/libgui/SurfaceComposerClient.cpp
++++ b/libgui/SurfaceComposerClient.cpp
+@@ -13,9 +13,9 @@ extern "C" status_t _ZN7android21SurfaceComposerClient11Transaction5applyEbb(voi
+                                                                              bool oneWay);
+ 
+ extern "C" void*
+-_ZN7android21SurfaceComposerClient20createVirtualDisplayERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEbbS9_f(
++_ZN7android21SurfaceComposerClient20createVirtualDisplayERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEbbS9_jf(
+         void* displayName, bool isSecure, bool optimizeForPower, void* uniqueId,
+-        float requestedRefreshRate);
++        unsigned int ownerUid, float requestedRefreshRate);
+ 
+ extern "C" void* _ZN7android21SurfaceComposerClient6kEmptyE;
+ 
+@@ -29,8 +29,9 @@ extern "C" status_t _ZN7android21SurfaceComposerClient11Transaction5applyEb(void
+ 
+ extern "C" void* _ZN7android21SurfaceComposerClient13createDisplayERKNS_7String8Ebf(
+         void* displayName, bool isSecure, float requestedRefreshRate) {
+-    return _ZN7android21SurfaceComposerClient20createVirtualDisplayERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEbbS9_f(
++    return _ZN7android21SurfaceComposerClient20createVirtualDisplayERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEbbS9_jf(
+             displayName, isSecure, true, _ZN7android21SurfaceComposerClient6kEmptyE,
++            static_cast<unsigned int>(-1),
+             requestedRefreshRate);
+ }
+ 
+@@ -42,8 +43,9 @@ extern "C" void _ZN7android21SurfaceComposerClient14destroyDisplayERKNS_2spINS_7
+ extern "C" void*
+ _ZN7android21SurfaceComposerClient20createVirtualDisplayERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEbS9_f(
+         void* displayName, bool isSecure, void* uniqueId, float requestedRefreshRate) {
+-    return _ZN7android21SurfaceComposerClient20createVirtualDisplayERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEbbS9_f(
+-            displayName, isSecure, true, uniqueId, requestedRefreshRate);
++    return _ZN7android21SurfaceComposerClient20createVirtualDisplayERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEbbS9_jf(
++            displayName, isSecure, true, uniqueId, static_cast<unsigned int>(-1),
++            requestedRefreshRate);
+ }
+ 
+ extern "C" void* _ZTVN7android21SurfaceComposerClient11TransactionE = nullptr;
+-- 
+2.56.1
+

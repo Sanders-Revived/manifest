@@ -1,4 +1,4 @@
-From 8c8898b5f386ca5f9ca0db77ae19534a0d287774 Mon Sep 17 00:00:00 2001
+From 2e82a6c824363607e45acbd589fb276f2edbfeee Mon Sep 17 00:00:00 2001
 From: L1ghtzin <lightzin021@gmail.com>
 Date: Sun, 6 Dec 2026 19:58:53 -0300
 Subject: [PATCH] NfcNci: Make tag presence delay configurable

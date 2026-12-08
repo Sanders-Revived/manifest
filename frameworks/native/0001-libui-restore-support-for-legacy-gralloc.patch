@@ -1,0 +1,48 @@
+From 7485a0d12aea8b9c6ad2bab4c8a64dfe3dfdead9 Mon Sep 17 00:00:00 2001
+From: L1ghtzin <lightzin021@gmail.com>
+Date: Tue, 8 Dec 2026 14:25:06 -0300
+Subject: [PATCH] libui: Restore support for legacy gralloc
+
+Android 17 can require Gralloc 4 or newer in libui. Sanders only
+provides the legacy Gralloc 2/3 path, so keep the legacy mapper
+fallback selectable through the existing libui Soong flag.
+---
+ libs/ui/Android.bp              | 5 ++++-
+ libs/ui/GraphicBufferMapper.cpp | 4 ++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/libs/ui/Android.bp b/libs/ui/Android.bp
+index bf298fa..c0c4ac2 100644
+--- a/libs/ui/Android.bp
++++ b/libs/ui/Android.bp
+@@ -130,7 +130,10 @@ cc_library_shared {
+     cflags: [
+         "-Wall",
+         "-Werror",
+-    ],
++    ] + select(soong_config_variable("libui", "legacy_gralloc"), {
++        true: ["-DLEGACY_GRALLOC"],
++        default: [],
++    }),
+     cppflags: [
+         "-Wextra",
+     ],
+diff --git a/libs/ui/GraphicBufferMapper.cpp b/libs/ui/GraphicBufferMapper.cpp
+index 91c760e..37a94bb 100644
+--- a/libs/ui/GraphicBufferMapper.cpp
++++ b/libs/ui/GraphicBufferMapper.cpp
+@@ -54,7 +54,11 @@ using LockResult = GraphicBufferMapper::LockResult;
+ ANDROID_SINGLETON_STATIC_INSTANCE( GraphicBufferMapper )
+ 
+ static bool requireMapper4() {
++#ifdef LEGACY_GRALLOC
++    return false;
++#else
+     return android_get_device_api_level() >= 36 && flags::require_gralloc4_or_newer();
++#endif
+ }
+ 
+ void GraphicBufferMapper::preloadHal() {
+-- 
+2.56.1
+

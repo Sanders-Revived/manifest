@@ -1,0 +1,94 @@
+From f6b2c6d4f19ca12d48246c01bb022eb47e009116 Mon Sep 17 00:00:00 2001
+From: L1ghtzin <lightzin021@gmail.com>
+Date: Tue, 8 Dec 2026 14:35:46 -0300
+Subject: [PATCH] surfaceflinger: Restore Lineage displayservice
+
+---
+ services/surfaceflinger/Android.bp            | 14 +++++++++--
+ .../surfaceflinger/main_surfaceflinger.cpp    | 24 +++++++++++++++++++
+ 2 files changed, 36 insertions(+), 2 deletions(-)
+
+diff --git a/services/surfaceflinger/Android.bp b/services/surfaceflinger/Android.bp
+index 16ebe6e..8e62de7 100644
+--- a/services/surfaceflinger/Android.bp
++++ b/services/surfaceflinger/Android.bp
+@@ -357,7 +357,10 @@ cc_defaults {
+     ],
+     cflags: [
+         "-DLOG_TAG=\"SurfaceFlinger\"",
+-    ],
++    ] + select(soong_config_variable("surfaceflinger", "register_displayservice"), {
++        true: ["-DREGISTER_DISPLAYSERVICE"],
++        default: [],
++    }),
+     shared_libs: [
+         "android.hardware.graphics.allocator@2.0",
+         "android.hardware.graphics.allocator@3.0",
+@@ -371,7 +374,14 @@ cc_defaults {
+     ],
+     static_libs: [
+         "libserviceutils",
+-    ],
++    ] + select(soong_config_variable("surfaceflinger", "register_displayservice"), {
++        true: ["lineage.frameworks.displayservice@1.0", "libdisplayservicehidl"],
++        default: [],
++    }),
++    required: select(soong_config_variable("surfaceflinger", "register_displayservice"), {
++        true: ["lineage.frameworks.displayservice@1.0.xml"],
++        default: [],
++    }),
+ }
+ 
+ filegroup {
+diff --git a/services/surfaceflinger/main_surfaceflinger.cpp b/services/surfaceflinger/main_surfaceflinger.cpp
+index 4dde12e..0c649c5 100644
+--- a/services/surfaceflinger/main_surfaceflinger.cpp
++++ b/services/surfaceflinger/main_surfaceflinger.cpp
+@@ -35,6 +35,11 @@
+ #include "SurfaceFlingerFactory.h"
+ #include "SurfaceFlingerProperties.h"
+ 
++#ifdef REGISTER_DISPLAYSERVICE
++#include <displayservice/DisplayService.h>
++#include <lineage/frameworks/displayservice/1.0/IDisplayService.h>
++#endif
++
+ using namespace android;
+ 
+ static status_t startGraphicsAllocatorService() {
+@@ -58,6 +63,21 @@ static status_t startGraphicsAllocatorService() {
+     return OK;
+ }
+ 
++#ifdef REGISTER_DISPLAYSERVICE
++static void startDisplayService() {
++    using lineage::frameworks::displayservice::V1_0::implementation::DisplayService;
++    using lineage::frameworks::displayservice::V1_0::IDisplayService;
++
++    sp<IDisplayService> displayservice = sp<DisplayService>::make();
++    status_t err = displayservice->registerAsService();
++
++    // b/141930622
++    if (err != OK) {
++        ALOGE("Did not register (deprecated) IDisplayService service.");
++    }
++}
++#endif
++
+ int main() {
+     signal(SIGPIPE, SIG_IGN);
+ 
+@@ -136,6 +156,10 @@ int main() {
+     sm->addService(String16("SurfaceFlingerAIDL"), composerAIDL, false,
+                    IServiceManager::DUMP_FLAG_PRIORITY_CRITICAL | IServiceManager::DUMP_FLAG_PROTO);
+ 
++#ifdef REGISTER_DISPLAYSERVICE
++    startDisplayService(); // dependency on SF getting registered above
++#endif
++
+     SurfaceFlinger::setSchedFifo(true, __func__);
+     flinger->run();
+ }
+-- 
+2.56.1
+
