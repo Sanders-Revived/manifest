@@ -11,7 +11,7 @@ This repository contains the local manifests for building LineageOS (or other AO
 
 2. Clone this manifest repository into `.repo/local_manifests`:
    ```bash
-   git clone https://github.com/Sanders-Revived/manifest.git -b 17.0-4.9 .repo/local_manifests
+   git clone https://github.com/Sanders-Revived/manifest.git -b 17.0-4.9-staging .repo/local_manifests
    ```
 
 3. Sync the repositories:
