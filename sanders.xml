@@ -2,7 +2,7 @@
     <!-- Trees -->
     <project name="Sanders-Revived/device_motorola_sanders" path="device/motorola/sanders" revision="17.0-4.9-staging" remote="github" />
     <project name="Sanders-Revived/kernel_motorola_msm8953" path="kernel/motorola/msm8953" revision="4.9.337-ebpf-staging" remote="github" />
-    <project name="Sanders-Revived/vendor_motorola_sanders" path="vendor/motorola/sanders" revision="17.0-4.9" remote="github" />
+    <project name="Sanders-Revived/vendor_motorola_sanders" path="vendor/motorola/sanders" revision="17.0-4.9-staging" remote="github" />
 
     <!-- Additional Hardware -->
     <project name="Sanders-Revived/android_hardware_motorola" path="hardware/motorola" revision="lineage-24.0" remote="github" />
