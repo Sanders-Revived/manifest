@@ -1,6 +1,6 @@
 # Sanders-Revived Local Manifests
 
-This repository contains the local manifests for building LineageOS (or other AOSP-based ROMs) for the Motorola G5s Plus (sanders).
+This repository contains the local manifests for building LineageOS (or other AOSP-based ROMs) for the Motorola One (deen).
 
 ## How to use
 
@@ -11,7 +11,7 @@ This repository contains the local manifests for building LineageOS (or other AO
 
 2. Clone this manifest repository into `.repo/local_manifests`:
    ```bash
-   git clone https://github.com/Sanders-Revived/manifest.git -b 17.0-4.9 .repo/local_manifests
+   git clone https://github.com/Sanders-Revived/manifest.git -b 17.0-4.9-deen .repo/local_manifests
    ```
 
 3. Sync the repositories:
@@ -39,7 +39,7 @@ This repository contains the local manifests for building LineageOS (or other AO
 5. Set up the build environment and start building!
    ```bash
    source build/envsetup.sh
-   breakfast sanders user
+   breakfast deen user
    m bacon
    ```
 
