@@ -1,8 +1,8 @@
 <manifest>
     <!-- Shared MSM8953 platform projects -->
     <project name="MSM8953-Revived/device_motorola_msm8953-common" path="device/motorola/msm8953-common" revision="17.0" remote="github" />
-    <project name="MSM8953-Revived/kernel_motorola_89xx" path="kernel/motorola/89xx" revision="4.9.337-ebpf" remote="github" />
+    <project name="MSM8953-Revived/kernel_motorola_msm89xx" path="kernel/motorola/89xx" revision="sanders/latest" remote="github" />
     <project name="MSM8953-Revived/vendor_motorola_msm8953-common" path="vendor/motorola/msm8953-common" revision="17.0" remote="github" />
-    <project name="MSM8953-Revived/android_hardware_motorola" path="hardware/motorola" revision="lineage-24.0" remote="github" />
+    <project name="Sanders-Revived/android_hardware_motorola" path="hardware/motorola" revision="lineage-24.0" remote="github" />
     <project path="system/tools/dtbtool" name="LineageOS/android_system_tools_dtbtool" revision="lineage-18.1" />
 </manifest>
