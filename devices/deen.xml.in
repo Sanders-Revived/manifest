@@ -1,0 +1,5 @@
+<manifest>
+    <!-- Motorola One (deen) -->
+    <project name="MSM8953-Revived/device_motorola_deen" path="device/motorola/deen" revision="17.0-4.9" remote="github" />
+    <project name="MSM8953-Revived/vendor_motorola_deen" path="vendor/motorola/deen" revision="17.0-4.9" remote="github" />
+</manifest>

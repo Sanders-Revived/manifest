@@ -1,6 +1,6 @@
-# Sanders-Revived Local Manifests
+# MSM8953-Revived Local Manifests
 
-This repository contains the local manifests for building LineageOS (or other AOSP-based ROMs) for the Motorola G5s Plus (sanders).
+This repository contains common local manifests and device selections for building LineageOS-based ROMs for Motorola sanders and deen.
 
 ## How to use
 
@@ -11,35 +11,33 @@ This repository contains the local manifests for building LineageOS (or other AO
 
 2. Clone this manifest repository into `.repo/local_manifests`:
    ```bash
-   git clone https://github.com/Sanders-Revived/manifest.git -b 17.0-4.9 .repo/local_manifests
+   git clone https://github.com/MSM8953-Revived/manifest.git -b 17.0 .repo/local_manifests
    ```
 
-3. Sync the repositories:
+3. Select your device from the ROM source root. The script writes `.repo/local_manifests/device.xml`, enables the matching patches, and applies them to their projects. Run it after `repo sync`:
+   ```bash
+   .repo/local_manifests/script.sh sanders
+   # or
+   .repo/local_manifests/script.sh deen
+   ```
+   To target another local manifests directory, pass it as the second argument.
+
+4. Sync the repositories:
    ```bash
    repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
    ```
 
-4. Apply all required patches:
-   ```bash
-   for patch in $(find .repo/local_manifests -name "*.patch" | sort); do git -C "$(dirname "${patch#.repo/local_manifests/}")" am "$PWD/$patch"; done
-   ```
-   *(Or individually)*:
-   ```bash
-   git -C build/make am "$PWD"/.repo/local_manifests/build/make/*.patch
-   git -C vendor/lineage am "$PWD"/.repo/local_manifests/vendor/lineage/*.patch
-   git -C system/tools/mkbootimg am "$PWD"/.repo/local_manifests/system/tools/mkbootimg/*.patch
-   ```
-
-   The same patch loop also integrates the native NFC tag presence delay:
+5. Run the selector from step 3 again after sync to apply selected patches. Sanders gets the build and recovery patches plus NFC; Deen gets only NFC. The NFC patches:
    `packages/modules/Nfc/0001-nfcnci-make-tag-presence-delay-configurable.patch`
    and
    `packages/apps/Settings/0002-settings-add-nfc-tag-presence-delay-control.patch`.
    It defaults to 1000 ms and exposes the delay under NFC and payments settings.
 
-5. Set up the build environment and start building!
+6. Set up the build environment and start building!
    ```bash
    source build/envsetup.sh
    breakfast sanders user
    m bacon
    ```
+   For Deen, use `breakfast deen user`.
 
