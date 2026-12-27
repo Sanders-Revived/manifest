@@ -1,6 +1,6 @@
 <manifest>
     <!-- Trees -->
-    <project name="MSM8953-Revived/device_motorola_sanders" path="device/motorola/sanders" revision="17.0-4.9" remote="github" />
-    <project name="MSM8953-Revived/vendor_motorola_sanders" path="vendor/motorola/sanders" revision="17.0-4.9" remote="github" />
+    <project name="MSM8953-Revived/device_motorola_sanders" path="device/motorola/sanders" revision="17.0" remote="github" />
+    <project name="MSM8953-Revived/vendor_motorola_sanders" path="vendor/motorola/sanders" revision="17.0" remote="github" />
 </manifest>
 

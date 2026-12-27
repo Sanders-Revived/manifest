@@ -24,7 +24,7 @@ This repository contains common local manifests and device selections for buildi
 
 4. Sync the repositories:
    ```bash
-   repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
+   repo sync -c -j24 --force-sync --no-clone-bundle --no-tags
    ```
 
 5. Run the selector from step 3 again after sync to apply selected patches. Sanders gets the build and recovery patches plus NFC; Deen gets only NFC. The NFC patches:
